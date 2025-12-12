@@ -1,0 +1,19 @@
+# robots.txt for Shilpani
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://shilpani.com/sitemap.xml
+
+# Disallow admin and API routes
+Disallow: /admin/
+Disallow: /api/
+
+# Allow important pages
+Allow: /
+Allow: /products
+Allow: /blog
+Allow: /about
+Allow: /contact
+

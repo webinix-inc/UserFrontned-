@@ -1,0 +1,165 @@
+.suspension-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+  backdrop-filter: blur(4px);
+  /* Prevent interaction with background */
+  pointer-events: auto;
+}
+
+.suspension-modal {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  max-width: 500px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.suspension-modal-header {
+  padding: 30px 30px 20px;
+  text-align: center;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.suspension-icon {
+  font-size: 64px;
+  margin-bottom: 15px;
+  display: block;
+}
+
+.suspension-icon.suspended {
+  animation: pulse 2s infinite;
+}
+
+.suspension-icon.expired {
+  animation: shake 0.5s;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-10px);
+  }
+  75% {
+    transform: translateX(10px);
+  }
+}
+
+.suspension-modal-header h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  color: #333;
+}
+
+.suspension-modal-body {
+  padding: 30px;
+  text-align: center;
+}
+
+.suspension-message {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.expiry-date {
+  font-size: 14px;
+  color: #999;
+  margin-bottom: 25px;
+  font-style: italic;
+}
+
+.suspension-actions {
+  margin-top: 30px;
+}
+
+.contact-info {
+  font-size: 14px;
+  color: #888;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.btn-close-modal {
+  background: #667eea;
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+  min-width: 150px;
+}
+
+.btn-close-modal:hover:not(:disabled) {
+  background: #5568d3;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.btn-close-modal:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-close-modal:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .suspension-modal {
+    width: 95%;
+    margin: 20px;
+  }
+
+  .suspension-modal-header,
+  .suspension-modal-body {
+    padding: 20px;
+  }
+
+  .suspension-icon {
+    font-size: 48px;
+  }
+
+  .suspension-modal-header h2 {
+    font-size: 20px;
+  }
+}
+
